@@ -1,0 +1,179 @@
+// See https://aka.ms/new-console-template for more information
+using System;
+
+namespace HelloWorldApp
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            bool running = true;
+
+            while (running)
+            {
+                // Clear the console for a clean look
+                Console.Clear();
+                
+                // Display the menu
+                Console.WriteLine("╔════════════════════════════════╗");
+                Console.WriteLine("║     HELLO WORLD MENU APP       ║");
+                Console.WriteLine("╔════════════════════════════════╗");
+                Console.WriteLine("║                                ║");
+                Console.WriteLine("║  1. Say Hello                  ║");
+                Console.WriteLine("║  2. Show Date and Time         ║");
+                Console.WriteLine("║  3. Simple Calculator          ║");
+                Console.WriteLine("║  4. About This App             ║");
+                Console.WriteLine("║  5. Exit                       ║");
+                Console.WriteLine("║                                ║");
+                Console.WriteLine("╚════════════════════════════════╝");
+                Console.Write("\nEnter your choice (1-5): ");
+
+                // Get user input
+                string choice = Console.ReadLine() ?? "";
+
+                // Process the choice
+                switch (choice)
+                {
+                    case "1":
+                        SayHello();
+                        break;
+                    case "2":
+                        ShowDateTime();
+                        break;
+                    case "3":
+                        SimpleCalculator();
+                        break;
+                    case "4":
+                        AboutApp();
+                        break;
+                    case "5":
+                        running = false;
+                        Console.WriteLine("\nThank you for using Hello World App!");
+                        Console.WriteLine("Goodbye! 👋");
+                        break;
+                    default:
+                        Console.WriteLine("\n❌ Invalid choice! Please enter 1-5.");
+                        Console.WriteLine("\nPress any key to continue...");
+                        Console.ReadKey();
+                        break;
+                }
+            }
+        }
+        static void SayHello()
+        {
+            Console.Clear();
+            Console.WriteLine("╔════════════════════════════════╗");
+            Console.WriteLine("║         SAY HELLO              ║");
+            Console.WriteLine("╚════════════════════════════════╝\n");
+
+            Console.Write("What's your name? ");
+            string name = Console.ReadLine() ?? "";
+
+            Console.WriteLine($"\n🎉 Hello, {name}! Welcome to my first app!");
+            Console.WriteLine("Nice to meet you!\n");
+
+            Console.WriteLine("Press any key to return to menu...");
+            Console.ReadKey();
+            
+        }
+
+        static void ShowDateTime()
+        {
+            Console.Clear();
+            Console.WriteLine("╔════════════════════════════════╗");
+            Console.WriteLine("║      DATE AND TIME             ║");
+            Console.WriteLine("╚════════════════════════════════╝\n");
+
+            DateTime now = DateTime.Now;
+
+            Console.WriteLine($"📅 Current Date: {now.ToLongDateString()}");
+            Console.WriteLine($"⏰ Current Time: {now.ToLongTimeString()}");
+            Console.WriteLine($"🌍 Day of Week: {now.DayOfWeek}");
+            Console.WriteLine($"📊 Day of Year: {now.DayOfYear}\n");
+
+            Console.WriteLine("Press any key to return to menu...");
+            Console.ReadKey();
+        }
+
+
+        static void SimpleCalculator()
+        {
+            Console.Clear();
+            Console.WriteLine("╔════════════════════════════════╗");
+            Console.WriteLine("║      SIMPLE CALCULATOR         ║");
+            Console.WriteLine("╚════════════════════════════════╝\n");
+
+            try
+            {
+                Console.Write("Enter first number: ");
+                double num1 = Convert.ToDouble(Console.ReadLine());
+
+                Console.Write("Enter operation (+, -, *, /): ");
+                string operation = Console.ReadLine() ?? "";
+
+                Console.Write("Enter second number: ");
+                double num2 = Convert.ToDouble(Console.ReadLine());
+
+                double result = 0;
+                bool validOperation = true;
+
+                switch (operation)
+                {
+                    case "+":
+                        result = num1 + num2;
+                        break;
+                    case "-":
+                        result = num1 - num2;
+                        break;
+                    case "*":
+                        result = num1 * num2;
+                        break;
+                    case "/":
+                        if (num2 != 0)
+                            result = num1 / num2;
+                        else
+                        {
+                            Console.WriteLine("\n❌ Error: Cannot divide by zero!");
+                            validOperation = false;
+                        }
+                        break;
+                    default:
+                        Console.WriteLine("\n❌ Invalid operation!");
+                        validOperation = false;
+                        break;
+                }
+
+                if (validOperation)
+                {
+                    Console.WriteLine($"\n✅ Result: {num1} {operation} {num2} = {result}");
+                }
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("\n❌ Error: Please enter valid numbers!");
+            }
+
+            Console.WriteLine("\nPress any key to return to menu...");
+            Console.ReadKey();
+        }
+
+        static void AboutApp()
+        {
+            Console.Clear();
+            Console.WriteLine("╔════════════════════════════════╗");
+            Console.WriteLine("║         ABOUT THIS APP         ║");
+            Console.WriteLine("╚════════════════════════════════╝\n");
+
+            Console.WriteLine("📱 App Name: Hello World Menu App");
+            Console.WriteLine("📝 Version: 1.0");
+            Console.WriteLine("👨‍💻 Created with: Visual Studio 2022");
+            Console.WriteLine("💻 Language: C#");
+            Console.WriteLine("📅 Created: " + DateTime.Now.Year);
+            Console.WriteLine("\n🎯 Purpose: Learning C# programming!");
+            Console.WriteLine("✨ Features: Interactive menus and user input\n");
+
+            Console.WriteLine("Press any key to return to menu...");
+            Console.ReadKey();
+        }
+    }
+}
